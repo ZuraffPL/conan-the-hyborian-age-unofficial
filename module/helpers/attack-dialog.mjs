@@ -1,5 +1,5 @@
 import { getFlexDieColorset } from "./dice-utils.mjs";
-import { renderCompactRoll, modifierTerm, poisonTerm, flexRow } from "./compact-roll.mjs";
+import { renderCompactRoll, attributeTerms, flexRow } from "./compact-roll.mjs";
 
 /**
  * Dialog for making attack rolls
@@ -210,12 +210,9 @@ export class AttackDialog extends foundry.applications.api.HandlebarsApplication
       };
     }
 
-    const terms = [
-      { label: game.i18n.localize("CONAN.Roll.attributeDie"), value: attributeResult, winds: isWindsOfFate },
-      { operator: "+", label: game.i18n.localize("CONAN.Roll.attributeValue"), value: attributeValue }
-    ];
-    if (modifier !== 0) terms.push(modifierTerm(modifier));
-    if (poisonPenalty !== 0) terms.push(poisonTerm(effect2Multiplier));
+    const terms = attributeTerms({
+      die: attributeResult, value: attributeValue, modifier, poisonPenalty, winds: isWindsOfFate
+    });
 
     const messageContent = await renderCompactRoll({
       headerClass: "attack",

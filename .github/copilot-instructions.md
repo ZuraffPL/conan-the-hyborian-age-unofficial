@@ -1,5 +1,12 @@
 # Conan: The Hyborian Age | Foundry VTT v14.367
 
+## Zakres zmian
+
+- Wprowadzaj wyłącznie zmiany, o które użytkownik wyraźnie poprosił lub które zlecił.
+- Wszelkie inne zmiany możesz jedynie zasugerować. Nie wprowadzaj ich bez wyraźnej zgody użytkownika.
+
+---
+
 ## Rola i projekt
 
 Nieoficjalny system RPG **Conan: The Hyborian Age** dla **Foundry VTT v14.367**, oparty na zasadach Monolith Edition.

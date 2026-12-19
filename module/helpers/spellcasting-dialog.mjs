@@ -1,5 +1,5 @@
 import { getFlexDieColorset } from "./dice-utils.mjs";
-import { renderCompactRoll, modifierTerm, poisonTerm, flexRow } from "./compact-roll.mjs";
+import { renderCompactRoll, attributeTerms, flexRow } from "./compact-roll.mjs";
 
 /**
  * Dialog for spellcasting rolls in Conan: The Hyborian Age
@@ -272,12 +272,9 @@ export class SpellcastingDialog extends foundry.applications.api.HandlebarsAppli
     // Create chat message
     const isPoisoned = actor.system.poisoned && actor.system.poisonEffects?.effect2;
 
-    const terms = [
-      { label: game.i18n.localize("CONAN.Roll.attributeDie"), value: witsResult, winds: isWindsOfFate },
-      { operator: "+", label: game.i18n.localize("CONAN.Roll.attributeValue"), value: witsValue }
-    ];
-    if (modifier !== 0) terms.push(modifierTerm(modifier));
-    if (poisonPenalty !== 0) terms.push(poisonTerm(effect2Multiplier));
+    const terms = attributeTerms({
+      die: witsResult, value: witsValue, modifier, poisonPenalty, winds: isWindsOfFate
+    });
 
     const content = await renderCompactRoll({
       rootClass: "spellcasting-roll",

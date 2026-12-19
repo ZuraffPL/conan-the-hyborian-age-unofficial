@@ -8,7 +8,7 @@ import { ConanSocket } from "./socket.mjs";
 import { FlexEffectDialog } from "./flex-dialog.mjs";
 import { DifficultyDialog } from "./difficulty-dialog.mjs";
 import { getFlexDieColorset } from "./dice-utils.mjs";
-import { renderCompactRoll, modifierTerm, poisonTerm, flexRow, dealDamageAction } from "./compact-roll.mjs";
+import { renderCompactRoll, attributeTerms, modifierTerm, poisonTerm, flexRow, dealDamageAction } from "./compact-roll.mjs";
 
 /**
  * Roll an attribute check
@@ -216,12 +216,7 @@ export async function rollInitiative(actor, combatant = null) {
   const isPoisoned = actor.system.poisoned && actor.system.poisonEffects?.effect2;
   const edgeDieResult = mainRoll.dice[0].total;
 
-  const terms = [
-    { label: game.i18n.localize("CONAN.Roll.attributeDie"), value: edgeDieResult },
-    { operator: "+", label: game.i18n.localize("CONAN.Roll.attributeValue"), value: edgeValue }
-  ];
-  if (modifier !== 0) terms.push(modifierTerm(modifier));
-  if (poisonPenalty !== 0) terms.push(poisonTerm(effect2Multiplier));
+  const terms = attributeTerms({ die: edgeDieResult, value: edgeValue, modifier, poisonPenalty });
 
   const content = await renderCompactRoll({
     kind: game.i18n.localize("CONAN.Combat.initiative"),
@@ -368,6 +363,7 @@ export async function rollMeleeDamage(actor, weapon, modifier = 0) {
   const terms = [
     {
       label: weaponName,
+      shortLabelKey: isUnarmed ? "CONAN.Damage.fixedValue" : "CONAN.ItemTypes.weapon",
       expression: isFixedDamage ? "" : weaponDamage,
       value: weaponPart
     },
@@ -709,7 +705,11 @@ export async function rollNPCDamage(actor, attackIndex) {
   // Create chat message
   const modifierTotal = damageModifier + modifier;
 
-  const terms = [{ label: game.i18n.localize('CONAN.NPC.damageDie'), value: dieResult }];
+  const terms = [{
+    label: game.i18n.localize('CONAN.NPC.damageDie'),
+    shortLabelKey: "CONAN.Roll.attributeDieShort",
+    value: dieResult
+  }];
   if (brawnValue > 0) {
     terms.push({ operator: "+", label: game.i18n.localize('CONAN.Attributes.might.label'), value: brawnValue });
   }

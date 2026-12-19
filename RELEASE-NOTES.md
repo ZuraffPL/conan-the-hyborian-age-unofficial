@@ -1,6 +1,32 @@
 # Release Notes - Conan: The Hyborian Age System
 
-## Current Version: v0.7.2 — Localization & Code Quality
+## v0.8.4 — Clearer poison messages and compact rolls
+
+Released 19 December 2026 for Foundry VTT v14.
+
+### Poison status messages
+
+When a character, minion or antagonist gains or loses a poison effect, the actor's name now has its own line. The status appears below it, next to the skull or heart. Long names wrap between words, and the original pulsing border and icon glow remain in place.
+
+### Reading a roll with a poison penalty
+
+Attribute tests, attacks, initiative, spellcasting and damage rolls use shorter labels when a poison penalty would push the total onto another line. NPC attribute tests now show the regular modifier and the poison penalty separately, just like character tests.
+
+| Die | Attribute | Modifier | Poison | Total |
+|---:|---:|---:|---:|---:|
+| 6 | +3 | +2 | −1 | **10** |
+
+The short labels are available in English, Polish and French. Long attack names wrap with the skull icon. Roll totals, success conditions and poison effects are unchanged.
+
+### Updating from v0.8.3
+
+Reload Foundry after updating. New rolls use the revised layout. Existing roll messages keep their saved content. No world migration is required.
+
+See the [changelog](CHANGELOG.md) for the full release history.
+
+---
+
+## v0.7.2 — Localization & Code Quality
 
 ### Overview
 

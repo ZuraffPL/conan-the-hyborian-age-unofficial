@@ -10,7 +10,40 @@ const COMPACT_ROLL_TEMPLATE = "systems/conan-the-hyborian-age/templates/chat/com
  * @returns {Promise<string>} Rendered HTML
  */
 export function renderCompactRoll(data) {
+  // Two operands and a total already fit the standard three-column layout.
+  if (data.terms?.length >= 3 && data.terms.some(term => term.poisonPenalty)) {
+    data = {
+      ...data,
+      hasPoisonPenalty: true,
+      totalLabel: game.i18n.localize("CONAN.Roll.total"),
+      terms: data.terms.map(term => term.shortLabelKey
+        ? { ...term, label: game.i18n.localize(term.shortLabelKey) }
+        : term)
+    };
+  }
   return foundry.applications.handlebars.renderTemplate(COMPACT_ROLL_TEMPLATE, data);
+}
+
+/** Shared equation for NPC tests, attacks, initiative and spellcasting. */
+export function attributeTerms({ die, value, modifier, poisonPenalty, winds = false, attributePoisoned = false }) {
+  const terms = [
+    {
+      label: game.i18n.localize("CONAN.Roll.attributeDie"),
+      shortLabelKey: "CONAN.Roll.attributeDieShort",
+      value: die,
+      winds
+    },
+    {
+      operator: "+",
+      label: game.i18n.localize("CONAN.Roll.attributeValue"),
+      shortLabelKey: "CONAN.Roll.attributeValueShort",
+      value,
+      poison: attributePoisoned
+    }
+  ];
+  if (modifier !== 0) terms.push(modifierTerm(modifier));
+  if (poisonPenalty !== 0) terms.push(poisonTerm(Math.abs(poisonPenalty)));
+  return terms;
 }
 
 /**
@@ -22,6 +55,7 @@ export function modifierTerm(value) {
   return {
     operator: value < 0 ? "−" : "+",
     label: game.i18n.localize("CONAN.Dialog.difficulty.modifierLabel"),
+    shortLabelKey: "CONAN.Roll.modifierShort",
     value: Math.abs(value)
   };
 }
@@ -36,7 +70,8 @@ export function poisonTerm(multiplier) {
     operator: "−",
     label: game.i18n.localize("CONAN.Roll.poisonPenalty"),
     value: multiplier,
-    poison: true
+    poison: true,
+    poisonPenalty: true
   };
 }
 

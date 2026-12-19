@@ -2,7 +2,7 @@
   "id": "conan-the-hyborian-age",
   "title": "Conan: The Hyborian Age",
   "description": "Unofficial system for playing Conan: The Hyborian Age RPG by Monolith Boardgames",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370",

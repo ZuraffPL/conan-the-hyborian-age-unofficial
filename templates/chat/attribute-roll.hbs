@@ -1,4 +1,4 @@
-<div class="conan-roll-chat conan-attribute-roll{{#if poisoned}} poisoned-roll{{/if}}">
+<div class="conan-roll-chat conan-attribute-roll{{#if poisoned}} poisoned-roll{{/if}}{{#if poisonPenalty}} has-poison-penalty{{/if}}">
   <div class="roll-header">
     <span class="attribute-roll-kind">{{localize "CONAN.Roll.attributeTest"}}</span>
     <strong class="attribute-info">{{displayName}}</strong>
@@ -8,7 +8,9 @@
     <div class="attribute-equation">
       <div class="attribute-term">
         <span class="attribute-operand">
-          <span class="attribute-label">{{localize "CONAN.Roll.attributeDie"}}</span>
+          <span class="attribute-label">
+            {{#if poisonPenalty}}{{localize "CONAN.Roll.attributeDieShort"}}{{else}}{{localize "CONAN.Roll.attributeDie"}}{{/if}}
+          </span>
           <strong class="attribute-number{{#if windsOfFate}} is-winds{{/if}}">{{attributeDieResult}}</strong>
         </span>
       </div>
@@ -16,7 +18,7 @@
         <span class="attribute-operator">+</span>
         <span class="attribute-operand">
           <span class="attribute-label">
-            {{localize "CONAN.Roll.attributeValue"}}
+            {{#if poisonPenalty}}{{localize "CONAN.Roll.attributeValueShort"}}{{else}}{{localize "CONAN.Roll.attributeValue"}}{{/if}}
             {{#if attributePoisoned}}
               <i class="fas fa-skull-crossbones attribute-poison"
                  role="img"
@@ -31,7 +33,9 @@
         <div class="attribute-term attribute-adjustment">
           <span class="attribute-operator">{{modifierSign}}</span>
           <span class="attribute-operand">
-            <span class="attribute-label">{{localize "CONAN.Dialog.difficulty.modifierLabel"}}</span>
+            <span class="attribute-label">
+              {{#if poisonPenalty}}{{localize "CONAN.Roll.modifierShort"}}{{else}}{{localize "CONAN.Dialog.difficulty.modifierLabel"}}{{/if}}
+            </span>
             <strong class="attribute-number">{{modifierValue}}</strong>
           </span>
         </div>

@@ -356,6 +356,40 @@
   overflow-wrap: anywhere;
 }
 
+/* Keep the poison penalty and total on the same line as the roll. */
+.conan-attribute-roll.has-poison-penalty .attribute-equation {
+  container-type: inline-size;
+  flex-wrap: nowrap;
+  column-gap: 0;
+  line-height: 1.15;
+
+  & .attribute-term {
+    display: contents;
+  }
+
+  & .attribute-operand {
+    flex: 1 1 min-content;
+    min-inline-size: min-content;
+  }
+
+  & .attribute-label {
+    min-inline-size: 0;
+    font-size: min(0.8em, 5.4cqi);
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  & .attribute-number {
+    white-space: nowrap;
+    min-inline-size: min(28px, 13cqi);
+    padding-inline: min(4px, 1.3cqi);
+  }
+
+  & .attribute-operator {
+    margin-inline: clamp(0px, 5cqi - 9px, 3px);
+  }
+}
+
 .conan-attribute-roll .attribute-number,
 .conan-attribute-roll .attribute-operator {
   display: inline-grid;
@@ -457,6 +491,11 @@
 
 .conan-compact-roll .roll-header .attribute-poison {
   color: #6be05c;
+}
+
+/* Keep the poison icon with the last words of a long attack name. */
+.conan-compact-roll.has-poison-penalty .roll-header.attack .attribute-roll-kind {
+  text-wrap: balance;
 }
 
 .conan-roll-chat.conan-attribute-roll.conan-compact-roll .difficulty-value {

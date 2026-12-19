@@ -1,4 +1,4 @@
-import { renderCompactRoll, modifierTerm, poisonTerm } from "./compact-roll.mjs";
+import { renderCompactRoll, attributeTerms } from "./compact-roll.mjs";
 
 /**
  * Dialog for making NPC attack rolls
@@ -182,12 +182,10 @@ export class NPCAttackDialog extends foundry.applications.api.HandlebarsApplicat
     const actorType = this.actor.type; // 'minion' or 'antagonist'
     const npcClass = actorType === 'minion' ? 'minion-roll' : 'antagonist-roll';
     
-    const terms = [
-      { label: game.i18n.localize("CONAN.Roll.attributeDie"), value: attributeResult, winds: isWindsOfFate },
-      { operator: "+", label: game.i18n.localize("CONAN.Roll.attributeValue"), value: attributeValue, poison: !!isPoisonedAttributes }
-    ];
-    if (modifier !== 0) terms.push(modifierTerm(modifier));
-    if (poisonPenalty !== 0) terms.push(poisonTerm(effect2Multiplier));
+    const terms = attributeTerms({
+      die: attributeResult, value: attributeValue, modifier, poisonPenalty,
+      winds: isWindsOfFate, attributePoisoned: !!isPoisonedAttributes
+    });
 
     const messageContent = await renderCompactRoll({
       headerClass: "attack",

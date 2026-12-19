@@ -15,7 +15,7 @@ function ensureNPCAttributes(context) {
 
 import { ConanActorSheet } from "./actor-sheet.mjs";
 import { NPCAttackDialog } from "../helpers/npc-attack-dialog.mjs";
-import { renderCompactRoll, modifierTerm } from "../helpers/compact-roll.mjs";
+import { renderCompactRoll, attributeTerms } from "../helpers/compact-roll.mjs";
 
 /**
  * Setup N/A checkbox handlers with strikethrough effect
@@ -1319,11 +1319,10 @@ async function rollNPCAttribute(actor, attribute) {
   // Create chat message with same style as character rolls
   const hasPoisonPenalty = poisonPenalty !== 0;
 
-  const terms = [
-    { label: game.i18n.localize('CONAN.Roll.attributeDie'), value: dieResult, winds: windsOfFate },
-    { operator: "+", label: game.i18n.localize('CONAN.Roll.attributeValue'), value: attributeValue, poison: !!isPoisonedAttributes }
-  ];
-  if (modifier !== 0) terms.push(modifierTerm(modifier));
+  const terms = attributeTerms({
+    die: dieResult, value: attributeValue, modifier: result.modifier, poisonPenalty,
+    winds: windsOfFate, attributePoisoned: !!isPoisonedAttributes
+  });
 
   const content = await renderCompactRoll({
     rootClass: `npc-roll ${npcClass}`,

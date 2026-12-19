@@ -150,6 +150,7 @@ export async function rollSorceryCustomDieDamage(actor, dieType = 'd6', paramMod
 
   const terms = [{
     label: game.i18n.localize("CONAN.Damage.sorceryCustomDie"),
+    shortLabelKey: "CONAN.Roll.attributeDieShort",
     expression: dieType,
     value: dieResult
   }];
@@ -271,6 +272,7 @@ export async function rollSorceryWitsDamage(actor, paramModifier = 0, sliderModi
 
   const terms = [{
     label: game.i18n.localize("CONAN.Damage.sorceryWitsDie"),
+    shortLabelKey: "CONAN.Roll.attributeDieShort",
     expression: witsDie,
     value: witsDieResult
   }];

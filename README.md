@@ -2,7 +2,7 @@
 
 An unofficial Foundry VTT implementation of **Conan: The Hyborian Age RPG** by Monolith Boardgames. Step into the savage world of Robert E. Howard's Conan the Barbarian and forge your legend in the Hyborian Age!
 
-![Version](https://img.shields.io/badge/version-0.8.3-darkred)
+![Version](https://img.shields.io/badge/version-0.8.4-darkred)
 ![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-v14%2B%20(14.367)-orange)
 
 ## Installation
@@ -47,7 +47,7 @@ Each character has **four attributes** (Might, Edge, Grit, Wits) rated 1–8:
 
 ## System Features
 
-> **Current version: v0.8.3** — For a full history of changes see [CHANGELOG.md](CHANGELOG.md).
+> **v0.8.4** improves poison messages and roll cards for characters and NPCs. See the [release notes](https://github.com/ZuraffPL/conan-the-hyborian-age-unofficial/releases/tag/v0.8.4) and [full changelog](CHANGELOG.md).
 
 ### Core Feature Reference
 
@@ -56,6 +56,7 @@ Each character has **four attributes** (Might, Edge, Grit, Wits) rated 1–8:
 | Status | Icon | Mechanical Effect |
 |--------|------|-------------------|
 | **Poisoned** (Effect #1) | 💀 green skull | −1 to all attributes; green visual indicators on fields, circles, chat |
+| **Poisoned** (Effect #2) | 💀 green skull | −1 per stack on affected rolls, shown separately from other modifiers |
 | **Wounded** | 🩸 red blood drop | Minion sheet checkbox syncs to token status effect |
 | **Immobilized** | ⬛ black paralysis | Physical Defense set to 0; overrides Defence bonus |
 | **Defeated** | 💀 skull overlay | Auto-applied when NPC reaches 0 LP / threshold |
@@ -63,6 +64,12 @@ Each character has **four attributes** (Might, Edge, Grit, Wits) rated 1–8:
 | **Prone** | 🫃 falling icon | −1 Physical Defense vs melee / +1 vs ranged; syncs with token HUD |
 
 All statuses display in the **Combat Tracker** with preserved icon colours.
+
+#### Poison in chat
+
+When you apply or remove poison, the chat card shows the actor's name above the status message. Long names wrap at spaces. The pulsing border and glowing icons are unchanged.
+
+On affected tests, attacks, initiative, spellcasting and damage rolls, the calculation stays on one line. For example, an attack with a die result of 6, an attribute of 3, a +2 modifier and a −1 poison penalty shows **6 + 3 + 2 − 1 = 10**. The **Poison** column makes the penalty visible even when another modifier cancels it out.
 
 #### 🎲 Combat System
 
@@ -280,6 +287,7 @@ conan-the-hyborian-age/
 │   ├── helpers/
 │   │   ├── attack-dialog.mjs
 │   │   ├── character-creation-dialog.mjs
+│   │   ├── compact-roll.mjs               ← Shared roll cards and poison penalties
 │   │   ├── config.mjs
 │   │   ├── damage-dialog.mjs
 │   │   ├── dice-utils.mjs                 ← NEW (v0.0.61) — Dice So Nice colorset utilities
@@ -338,6 +346,9 @@ conan-the-hyborian-age/
 │   │       ├── actor-effects.hbs
 │   │       ├── actor-items.hbs
 │   │       └── actor-skills.hbs
+│   ├── chat/
+│   │   ├── attribute-roll.hbs
+│   │   └── compact-roll.hbs
 │   ├── dialogs/
 │   │   ├── attack-dialog.hbs
 │   │   ├── character-creation-dialog.hbs
@@ -431,4 +442,4 @@ This system is provided as-is for personal use. Not affiliated with or endorsed 
 
 ---
 
-Current version: **0.8.3** — see [CHANGELOG.md](CHANGELOG.md) for full history.
+The current version is **0.8.4**. See [CHANGELOG.md](CHANGELOG.md) for the full version history.

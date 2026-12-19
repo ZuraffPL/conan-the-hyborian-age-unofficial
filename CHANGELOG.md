@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.4] - 2026-12-19
+
+### Fixed
+
+- Poison status cards now give character and NPC names their own line above the message. Long names wrap at word boundaries. The pulsing border and icon glow are preserved.
+- Roll cards keep the die, attribute, modifiers, poison penalty and total on one line when applicable. This covers attribute tests, attacks, initiative, spellcasting and damage rolls for characters and NPCs.
+- Long attack names wrap more evenly so the poison skull stays with the text.
+
+### Changed
+
+- NPC attribute tests now display the regular modifier and poison penalty separately, including when they cancel each other out.
+- Compact roll cards share the same formatting for poison penalties, with short labels in English, Polish and French.
+
+Roll calculations and poison mechanics are unchanged. Reload Foundry after updating to see the new layout on subsequent rolls. No world migration is required.
+
 ## [0.8.3] - 2026-11-09
 
 ### Changed — Unified "Compact Roll" Chat Cards
